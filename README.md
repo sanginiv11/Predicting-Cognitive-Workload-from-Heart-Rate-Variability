@@ -72,8 +72,9 @@ More participants, a proper per-person calibration baseline (for example a rest-
 ## How to run
 
 ```bash
-pip install numpy pandas matplotlib scikit-learn kagglehub
-jupyter notebook MLR_Cognitive_Workload__posR2.ipynb
+pip install notebook numpy pandas matplotlib scikit-learn kagglehub
+cd notebooks
+jupyter notebook workload_regression.ipynb
 ```
 The notebook looks for `hrv_mwl_30.csv` next to it, then tries a Kaggle download, then asks for an upload (on Colab).
 
@@ -81,12 +82,14 @@ The notebook looks for `hrv_mwl_30.csv` next to it, then tries a Kaggle download
 
 ```
 .
-├── MLR_Cognitive_Workload__posR2.ipynb
-├── images/                  # figures from the notebook
-├── results_metrics.csv      # generated when you run the notebook
-├── results_coefficients.csv # generated when you run the notebook
+├── notebooks/workload_regression.ipynb
+├── reports/figures/
 └── README.md
 ```
+
+[Open the notebook](notebooks/workload_regression.ipynb) · [Browse figures](reports/figures/)
+
+![Workload model R² comparison](reports/figures/06_model_comparison_r2.png)
 
 ## References
 
