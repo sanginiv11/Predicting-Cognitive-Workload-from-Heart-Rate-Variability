@@ -58,6 +58,44 @@ Why it fails:
 - With only two trials per person, centering reduces each participant to a pair of mirrored points, and the test set contains only 6 participants. The result is suggestive but statistically fragile.
 - The takeaway is better stated as: **within a person, trial-to-trial changes in HRV track trial-to-trial changes in reported workload; across people, absolute HRV does not predict workload with this data.**
 
+## Notebook figures
+
+The absolute HRV models struggled to predict workload for new participants. The R² comparison shows how the results change after centering within participants.
+
+![R² comparison across workload models](reports/figures/06_model_comparison_r2.png)
+
+[Browse all figures](reports/figures/) or expand a section below.
+
+<details>
+<summary>Workload and heart rate variability (3 figures)</summary>
+
+**Distribution of reported workload scores**
+
+![Distribution of reported workload scores](reports/figures/01_distribution_of_workload_score.png)
+
+**Correlations between workload and HRV features**
+
+![Correlations between workload and HRV features](reports/figures/02_correlation_matrix.png)
+
+**Individual HRV features against NASA-TLX scores**
+
+![Individual HRV features against NASA-TLX scores](reports/figures/03_each_hrv_feature_vs_nasa_tlx_score.png)
+
+</details>
+
+<details>
+<summary>Prediction errors and participant differences (2 figures)</summary>
+
+**Observed and predicted workload on held-out participants and in cross-validation**
+
+![Observed and predicted workload on held-out participants and in cross-validation](reports/figures/04_actual_vs_predicted_test_and_cv.png)
+
+**Predictions after centering within participants**
+
+![Predictions after centering within participants](reports/figures/05_centered_model_predictions.png)
+
+</details>
+
 ## Limitations
 
 - Very small sample (30 participants, 12 test rows) and a single train/test split.
@@ -72,8 +110,9 @@ More participants, a proper per-person calibration baseline (for example a rest-
 ## How to run
 
 ```bash
-pip install numpy pandas matplotlib scikit-learn kagglehub
-jupyter notebook MLR_Cognitive_Workload__posR2.ipynb
+pip install notebook numpy pandas matplotlib scikit-learn kagglehub
+cd notebooks
+jupyter notebook workload_regression.ipynb
 ```
 The notebook looks for `hrv_mwl_30.csv` next to it, then tries a Kaggle download, then asks for an upload (on Colab).
 
@@ -81,12 +120,12 @@ The notebook looks for `hrv_mwl_30.csv` next to it, then tries a Kaggle download
 
 ```
 .
-├── MLR_Cognitive_Workload__posR2.ipynb
-├── images/                  # figures from the notebook
-├── results_metrics.csv      # generated when you run the notebook
-├── results_coefficients.csv # generated when you run the notebook
+├── notebooks/workload_regression.ipynb
+├── reports/figures/
 └── README.md
 ```
+
+[Open the notebook](notebooks/workload_regression.ipynb)
 
 ## References
 
