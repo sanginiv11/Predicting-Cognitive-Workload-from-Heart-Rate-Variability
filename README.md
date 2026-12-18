@@ -58,6 +58,44 @@ Why it fails:
 - With only two trials per person, centering reduces each participant to a pair of mirrored points, and the test set contains only 6 participants. The result is suggestive but statistically fragile.
 - The takeaway is better stated as: **within a person, trial-to-trial changes in HRV track trial-to-trial changes in reported workload; across people, absolute HRV does not predict workload with this data.**
 
+## Notebook figures
+
+The absolute HRV models struggled to predict workload for new participants. The R² comparison shows how the results change after centering within participants.
+
+![R² comparison across workload models](reports/figures/06_model_comparison_r2.png)
+
+[Browse all figures](reports/figures/) or expand a section below.
+
+<details>
+<summary>Workload and heart rate variability (3 figures)</summary>
+
+**Distribution of reported workload scores**
+
+![Distribution of reported workload scores](reports/figures/01_distribution_of_workload_score.png)
+
+**Correlations between workload and HRV features**
+
+![Correlations between workload and HRV features](reports/figures/02_correlation_matrix.png)
+
+**Individual HRV features against NASA-TLX scores**
+
+![Individual HRV features against NASA-TLX scores](reports/figures/03_each_hrv_feature_vs_nasa_tlx_score.png)
+
+</details>
+
+<details>
+<summary>Prediction errors and participant differences (2 figures)</summary>
+
+**Observed and predicted workload on held-out participants and in cross-validation**
+
+![Observed and predicted workload on held-out participants and in cross-validation](reports/figures/04_actual_vs_predicted_test_and_cv.png)
+
+**Predictions after centering within participants**
+
+![Predictions after centering within participants](reports/figures/05_centered_model_predictions.png)
+
+</details>
+
 ## Limitations
 
 - Very small sample (30 participants, 12 test rows) and a single train/test split.
@@ -87,9 +125,7 @@ The notebook looks for `hrv_mwl_30.csv` next to it, then tries a Kaggle download
 └── README.md
 ```
 
-[Open the notebook](notebooks/workload_regression.ipynb) · [Browse figures](reports/figures/)
-
-![Workload model R² comparison](reports/figures/06_model_comparison_r2.png)
+[Open the notebook](notebooks/workload_regression.ipynb)
 
 ## References
 
